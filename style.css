@@ -579,6 +579,139 @@ body {
     }
 }
 
+/* Admin dashboard */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1.5rem 0 1rem;
+    border-bottom: 2px solid #e1f5fe;
+}
+
+.admin-tab-btn {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #78909c;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.admin-tab-btn.active {
+    color: #0277bd;
+    border-bottom-color: #0277bd;
+}
+
+.new-booking-banner {
+    background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+    border: 2px solid #f9a825;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: #5d4037;
+    font-weight: 600;
+}
+
+.new-booking-banner button {
+    background: #f9a825;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.admin-booking-card {
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e1f5fe;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(2, 136, 209, 0.08);
+}
+
+.admin-booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.admin-booking-body p {
+    font-weight: normal;
+    color: #455a64;
+    margin: 0.25rem 0;
+    font-size: 0.95rem;
+}
+
+.admin-booking-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.admin-booking-actions button {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.admin-booking-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.accept-btn {
+    background: #2e7d32;
+    color: #ffffff;
+}
+
+.reject-btn {
+    background: #c62828;
+    color: #ffffff;
+}
+
+.history-filters {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.history-filters label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: #01579b;
+    font-size: 0.9rem;
+}
+
+.history-filters input {
+    margin-top: 0.3rem;
+    padding: 0.5rem;
+    border: 2px solid #b3e5fc;
+    border-radius: 8px;
+}
+
 
 @media (max-width: 450px) {
     body {
