@@ -35,6 +35,36 @@ function todayLocalDateString() {
   return `${year}-${month}-${day}`;
 }
 
+function normalizeZaPhoneForWa(raw) {
+  const cleaned = String(raw ?? '').replace(/[\s\-()]/g, '');
+  if (/^\+27\d{9}$/.test(cleaned)) return cleaned.slice(1);
+  if (/^27\d{9}$/.test(cleaned)) return cleaned;
+  if (/^0\d{9}$/.test(cleaned)) return `27${cleaned.slice(1)}`;
+  if (/^\+\d{8,15}$/.test(cleaned)) return cleaned.slice(1);
+  return null;
+}
+
+function buildCustomerWhatsappUrl(b) {
+  const digits = normalizeZaPhoneForWa(b.customerPhone);
+  if (!digits) return null;
+
+  const name = b.customerName || 'there';
+  const ref = b.bookingReference || '';
+  const service = b.serviceName || 'car wash';
+  const when = `${b.bookingDate || ''} at ${b.bookingTime || ''}`.trim();
+
+  let text;
+  if (b.status === 'CONFIRMED') {
+    text = `Hi ${name}, your h2oAutoSpa booking (${ref}) for ${service} on ${when} at ${b.serviceAddress || ''} is CONFIRMED! See you then.`;
+  } else if (b.status === 'CANCELLED') {
+    text = `Hi ${name}, unfortunately your h2oAutoSpa booking (${ref}) for ${when} could not be accommodated. Please reply here or call +27 63 785 8327 to reschedule.`;
+  } else {
+    text = `Hi ${name}, regarding your h2oAutoSpa booking (${ref}) for ${service} on ${when}.`;
+  }
+
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
 // ---------- Alert sound ----------
 // Plays sound_effects/alert.m4a on every new booking. Browsers refuse to play
 // audio until the user has interacted with the page, so the first click/key
@@ -230,8 +260,15 @@ document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
 });
 
 // ---------- Booking card rendering (shared by Today + History) ----------
+const bookingDataById = new Map();
+
 function bookingCardHtml(id, b) {
+  bookingDataById.set(id, { ...b });
   const statusClass = (b.status || 'pending').toLowerCase();
+  const waUrl = buildCustomerWhatsappUrl(b);
+  const waLink = waUrl
+    ? `<a class="whatsapp-card-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp Customer</a>`
+    : '';
   const actions = b.status === 'PENDING'
     ? `<div class="admin-booking-actions">
          <button class="accept-btn" data-id="${id}">Accept</button>
@@ -252,6 +289,7 @@ function bookingCardHtml(id, b) {
         <p>📍 ${escapeHtml(b.serviceAddress)}</p>
         ${b.customerNotes ? `<p><em>Note: ${escapeHtml(b.customerNotes)}</em></p>` : ''}
       </div>
+      ${waLink}
       ${actions}
     </div>
   `;
@@ -302,14 +340,22 @@ async function updateStatus(bookingId, newStatus) {
 // actioned, which is exactly what makes it easy to mis-click the other one.
 function updateCardInPlace(bookingId, newStatus) {
   const deepLinkContainer = document.getElementById('deepLinkBooking');
+  const cached = bookingDataById.get(bookingId);
+  if (cached) {
+    cached.status = newStatus;
+  }
+  const updatedWaUrl = cached ? buildCustomerWhatsappUrl(cached) : null;
 
   document.querySelectorAll(`[data-booking-id="${bookingId}"]`).forEach((card) => {
     if (deepLinkContainer.contains(card)) {
       // Transient callout — once handled, clear it out rather than leaving
       // a stale record sitting above the tabs.
       const verb = newStatus === 'CONFIRMED' ? 'accepted' : 'rejected';
-      deepLinkContainer.innerHTML = `<p class="account-message" style="display:block; color:#2e7d32;">✅ Booking ${verb}.</p>`;
-      setTimeout(() => { deepLinkContainer.innerHTML = ''; }, 3000);
+      const waFollowUp = updatedWaUrl
+        ? ` <a href="${escapeHtml(updatedWaUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0277bd; margin-left:0.5rem;">WhatsApp Customer</a>`
+        : '';
+      deepLinkContainer.innerHTML = `<p class="account-message" style="display:block; color:#2e7d32;">✅ Booking ${verb}.${waFollowUp}</p>`;
+      setTimeout(() => { deepLinkContainer.innerHTML = ''; }, 8000);
       return;
     }
 
@@ -317,6 +363,10 @@ function updateCardInPlace(bookingId, newStatus) {
     if (badge) {
       badge.textContent = newStatus;
       badge.className = `status-badge status-${newStatus.toLowerCase()}`;
+    }
+    if (updatedWaUrl) {
+      const waBtn = card.querySelector('.whatsapp-card-btn');
+      if (waBtn) waBtn.href = updatedWaUrl;
     }
     const actions = card.querySelector('.admin-booking-actions');
     if (actions) actions.remove();

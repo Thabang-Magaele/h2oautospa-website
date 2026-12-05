@@ -16,3 +16,4 @@ export const healthCheck = onRequest((req, res) => {
 
 export { createBooking } from "./bookings";
 export { updateBookingStatus } from "./admin";
+export { onBookingCreated, onBookingStatusChanged } from "./notifications";

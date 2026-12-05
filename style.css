@@ -688,6 +688,22 @@ body {
     color: #ffffff;
 }
 
+.whatsapp-card-btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    background: #25D366;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.whatsapp-card-btn:hover {
+    background: #1ebe5d;
+}
+
 .history-filters {
     display: flex;
     gap: 1rem;
