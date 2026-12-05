@@ -18,7 +18,7 @@ textarea {
 
 body {
     margin: 0;
-    padding-top: 13vh;
+    padding-top: 88px;
     background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 50%, #e1f5fe 100%);
     min-height: 100vh;
 }
@@ -48,7 +48,7 @@ body {
     background: linear-gradient(135deg, #0288d1 0%, #03a9f4 100%);
     box-shadow: 0 4px 12px rgba(2, 136, 209, 0.3);
     width: 100%;
-    height: 11vh;
+    height: 88px;
     z-index: 1000;
 }
 
@@ -140,24 +140,14 @@ body {
 .topnav {
   overflow: hidden;
   background-color: #0277bd;
-  margin-top: 3vh;
-}
-
-@media (max-width: 450px) {
-    .topnav {
-        margin-top: 1.5vh;
-    }
-
-    .topnav #myLinks {
-        top: calc(100px + 39px);
-    }
+  margin-top: 0;
 }
 
 /* Hide the links inside the navigation menu (except for logo/home) */
 .topnav #myLinks {
   display: none;
   position: fixed;
-  top: calc(11vh + 39px);
+  top: calc(88px + 39px);
   left: 0;
   z-index: 998;
   background-color: #0277bd;
@@ -176,15 +166,16 @@ body {
 /* Style the hamburger menu */
 .topnav a.icon {
   background: #0277bd;
-  display: block;
-  position: absolute;
-  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   position: fixed;
-    top: 11vh;
-    height: 39px;
-    width: 40px;
-    z-index: 999;
-    justify-content: center;
+  left: 0;
+  top: 88px;
+  height: 39px;
+  width: 40px;
+  z-index: 999;
 }
 
 /* Add a grey background color on mouse-over */
@@ -304,6 +295,12 @@ body {
     overflow: hidden;
     box-shadow: 0 8px 20px rgba(2, 136, 209, 0.2);
     max-width: 1000px;
+}
+
+#map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 #footer {
@@ -552,17 +549,23 @@ body {
     margin: 0 auto;
 }
 
-/* Coming soon banner (site-wide) + panel (booking page) */
-.coming-soon-banner {
+/* Business contacts banner (site-wide) + panel (booking page) */
+.contact-banner {
     background: linear-gradient(135deg, #01579b 0%, #0277bd 100%);
     color: #ffffff;
-    text-align: center;
-    padding: 0.6rem 1rem;
-    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem 1.25rem;
+    min-height: 39px;
+    padding: 0.45rem 3.25rem;
+    font-size: 0.9rem;
     font-weight: 600;
+    text-align: center;
 }
 
-.coming-soon-banner a {
+.contact-banner a {
     color: #ffffff;
     text-decoration: underline;
 }
@@ -573,9 +576,10 @@ body {
 }
 
 @media (max-width: 450px) {
-    .coming-soon-banner {
+    .contact-banner {
         font-size: 0.8rem;
-        padding: 0.5rem;
+        padding: 0.45rem 0.75rem 0.45rem 3rem;
+        gap: 0.25rem 0.75rem;
     }
 }
 
@@ -731,13 +735,21 @@ body {
 
 @media (max-width: 450px) {
     body {
-        padding-top: 15vh;
+        padding-top: 76px;
     }
 
     .header {
         font-size: 1.5rem;
-        height: 100px;
+        height: 76px;
         padding: 0 10px;
+    }
+
+    .topnav a.icon {
+        top: 76px;
+    }
+
+    .topnav #myLinks {
+        top: calc(76px + 39px);
     }
 
     .header img {
@@ -796,4 +808,108 @@ body {
         font-size: 0.9rem;
         padding: 1.5rem 1rem;
     }
+
+    .hero-cta-btn {
+        padding: 0.9rem 2rem;
+        font-size: 1.05rem;
+    }
+}
+
+/* ---------- Mobile Car Wash Hero Card & Animated CTA ---------- */
+.hero-booking-card {
+    border: 2px solid rgba(2, 136, 209, 0.3);
+    box-shadow: 0 10px 30px rgba(2, 119, 189, 0.18);
+}
+
+.hero-cta-btn {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    margin: 0 auto 2rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #0277bd 0%, #03a9f4 100%);
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(2, 136, 209, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: ctaPulseGlow 2.4s ease-in-out infinite;
+}
+
+.hero-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    animation: ctaSheen 3.5s ease-in-out infinite;
+}
+
+.hero-cta-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(2, 136, 209, 0.5);
+}
+
+.hero-cta-btn:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+@keyframes ctaPulseGlow {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(2, 136, 209, 0.35), 0 0 0 0 rgba(3, 169, 244, 0.45);
+    }
+    50% {
+        box-shadow: 0 8px 26px rgba(2, 136, 209, 0.5), 0 0 0 10px rgba(3, 169, 244, 0);
+    }
+}
+
+@keyframes ctaSheen {
+    0%, 60% {
+        left: -75%;
+    }
+    100% {
+        left: 135%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-cta-btn,
+    .hero-cta-btn::after {
+        animation: none;
+    }
+}
+
+/* ---------- Services Price List Grid ---------- */
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.service-price-item {
+    flex: 1 1 320px;
+    max-width: 480px;
+}
+
+.service-price-item h3 {
+    color: #01579b;
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.service-price-item .info-image {
+    width: 100%;
 }
